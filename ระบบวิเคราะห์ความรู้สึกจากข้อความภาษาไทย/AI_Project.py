@@ -1,6 +1,11 @@
 import streamlit as st
 from transformers import pipeline
 
+st.set_page_config(
+    page_title="Thai Sentiment AI", # เปลี่ยนชื่อตรงนี้ได้ตามต้องการ
+    page_icon="📊" # เปลี่ยนรูปอีโมจิได้ตามต้องการ
+)
+
 # 1. โหลดโมเดล AI (WangchanBERTa)
 @st.cache_resource
 def load_model():
@@ -58,4 +63,5 @@ if st.button("วิเคราะห์ข้อความ"):
             # สร้างหลอดพลังงาน โดยใส่ค่า 0 ถึง 100 ลงไป
             st.progress(int(score))
                 
+
 st.markdown("---") #py -m streamlit run AI_Project.py
